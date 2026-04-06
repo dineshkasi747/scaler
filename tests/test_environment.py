@@ -13,7 +13,7 @@ RUN:  pytest tests/ -v
 """
 
 import sys
-sys.path.insert(0, "server")  # Make sure Python can find server/environment.py
+sys.path.insert(0, "..")  # Make sure Python can find server/environment.py
 
 from server.environment import (
     EmailTriageEnvironment,
