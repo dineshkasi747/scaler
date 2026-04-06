@@ -1,0 +1,32 @@
+# requirements.txt
+# ─────────────────────────────────────────────────────────────────────────────
+# This file lists ALL Python packages our project needs.
+# When Docker runs: pip install -r requirements.txt
+# It installs every package listed here.
+# ─────────────────────────────────────────────────────────────────────────────
+
+# openenv-core: The OpenEnv framework itself
+# Provides: Environment, Action, Observation, State base classes
+#           create_app() to make the FastAPI server
+#           EnvClient to connect from client side
+openenv-core==0.2.3
+
+# fastapi: The web framework that powers our API
+# Provides: @app.get(), @app.post() route decorators
+# Note: create_app() uses FastAPI internally, but we list it explicitly
+fastapi>=0.100.0
+
+# uvicorn: The web server that runs FastAPI
+# Like nginx/gunicorn but for async Python
+# We run: uvicorn server.app:app --host 0.0.0.0 --port 7860
+uvicorn[standard]>=0.20.0
+
+# pydantic: Data validation library
+# Our Action, Observation, State classes inherit from Pydantic BaseModel
+# This gives us automatic type checking and JSON serialization for free
+pydantic>=2.0.0
+
+# openai: OpenAI client library  
+# The hackathon REQUIRES using OpenAI client for inference
+# We use it in inference.py to call the LLM
+openai>=1.0.0

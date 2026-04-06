@@ -1,0 +1,108 @@
+# openenv.yaml
+# ─────────────────────────────────────────────────────────────────────────────
+# This is the MANIFEST FILE — like a passport for your environment.
+# OpenEnv reads this to understand what your environment is and how to use it.
+# 
+# The hackathon REQUIRES this file. It's validated by: openenv validate
+# ─────────────────────────────────────────────────────────────────────────────
+
+# Name of your environment (shown in Hugging Face Hub)
+name: email-triage-env
+
+# Short description (shown in search results)
+description: >
+  An email triage environment where AI agents learn to classify emails
+  as urgent, normal, or spam and set appropriate priorities.
+  Includes 3 tasks from easy (obvious spam) to hard (response drafting).
+
+# Version of your environment
+version: "1.0.0"
+
+# Who built this
+author: your-hf-username
+
+# Which version of the OpenEnv spec you follow
+openenv_version: "0.4.0"
+
+# Tasks your environment supports
+# Each task must have: id, name, description, difficulty (easy/medium/hard)
+tasks:
+  - id: 1
+    name: basic_email_classification
+    description: >
+      Classify 3 obvious emails (spam, normal, urgent) and set priority.
+      The emails are clearly distinguishable — good for baseline testing.
+    difficulty: easy
+    max_steps: 3
+    reward_range: [0.0, 1.0]
+
+  - id: 2
+    name: mixed_email_triage
+    description: >
+      Classify 4 mixed emails where some are ambiguous (e.g., billing notices,
+      client requests). Requires more nuanced judgment.
+    difficulty: medium
+    max_steps: 4
+    reward_range: [0.0, 1.0]
+
+  - id: 3
+    name: email_triage_with_response
+    description: >
+      Classify 3 emails AND draft a short response suggestion for each.
+      Tests the agent's ability to both categorize and generate relevant replies.
+    difficulty: hard
+    max_steps: 3
+    reward_range: [0.0, 1.0]
+
+# Action space description (for documentation)
+action_space:
+  type: structured
+  fields:
+    label:
+      type: string
+      options: [urgent, normal, spam]
+      description: How to categorize this email
+    priority:
+      type: string
+      options: [high, medium, low]
+      description: How important is this email
+    response:
+      type: string
+      description: Short suggested reply (required for Task 3, blank for spam)
+
+# Observation space description (for documentation)
+observation_space:
+  type: structured
+  fields:
+    email_subject:
+      type: string
+      description: Subject line of the current email
+    email_body:
+      type: string
+      description: Body text of the current email
+    email_sender:
+      type: string
+      description: Sender email address
+    task_description:
+      type: string
+      description: Instructions for the current task
+    feedback:
+      type: string
+      description: Grader feedback on the last action
+    emails_remaining:
+      type: integer
+      description: How many emails still need processing
+    done:
+      type: boolean
+      description: Whether the episode is complete
+    reward:
+      type: float
+      description: Score for the last step (0.0 to 1.0)
+
+# Tags for discovery on Hugging Face Hub
+tags:
+  - email
+  - triage
+  - classification
+  - nlp
+  - openenv
